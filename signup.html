@@ -1,0 +1,32 @@
+<div class="container" ng-controller="SignUpController as ctrl">
+    <h2>📝 Sign Up for Newsletter</h2>
+  
+    <form name="signupForm" novalidate ng-submit="ctrl.submit()">
+      <label>📛 First Name:</label>
+      <input type="text" name="firstName" ng-model="ctrl.user.firstName" required>
+      <span ng-show="signupForm.firstName.$touched && signupForm.firstName.$invalid">Required</span>
+  
+      <label>🧾 Last Name:</label>
+      <input type="text" name="lastName" ng-model="ctrl.user.lastName" required>
+      <span ng-show="signupForm.lastName.$touched && signupForm.lastName.$invalid">Required</span>
+  
+      <label>📧 Email:</label>
+      <input type="email" name="email" ng-model="ctrl.user.email" required>
+      <span ng-show="signupForm.email.$touched && signupForm.email.$invalid">Valid Email Required</span>
+  
+      <label>📱 Phone:</label>
+      <input type="tel" name="phone" ng-model="ctrl.user.phone" required>
+      <span ng-show="signupForm.phone.$touched && signupForm.phone.$invalid">Required</span>
+  
+      <label>🍽️ Favorite Menu Number:</label>
+      <input type="text" name="favoriteDish" ng-model="ctrl.user.favoriteDish" required>
+      <span ng-show="ctrl.invalidFavorite">❌ No such menu number exists</span>
+  
+      <button type="submit" ng-disabled="signupForm.$invalid">🚀 Submit</button>
+  
+      <div class="message" ng-if="ctrl.completed">
+        🎉 Your information has been saved!
+      </div>
+    </form>
+  </div>
+  

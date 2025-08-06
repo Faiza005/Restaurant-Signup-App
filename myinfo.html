@@ -1,0 +1,19 @@
+<div class="container" ng-controller="MyInfoController as ctrl">
+    <h2>🙋‍♂️ My Information</h2>
+  
+    <div ng-if="ctrl.user">
+      <p>📛 Name: {{ ctrl.user.firstName }} {{ ctrl.user.lastName }}</p>
+      <p>📧 Email: {{ ctrl.user.email }}</p>
+      <p>📱 Phone: {{ ctrl.user.phone }}</p>
+  
+      <h3>🍽️ Favorite Menu Item</h3>
+      <p><strong>{{ ctrl.menuItem.name }}</strong></p>
+      <p>{{ ctrl.menuItem.description }}</p>
+      <img ng-src="{{ ctrl.menuItem.image_url || 'https://via.placeholder.com/150' }}" width="150" alt="Menu Image">
+    </div>
+  
+    <div class="message" ng-if="!ctrl.user">
+      ⚠️ Not Signed Up Yet. <a href="#!/signup">👉 Sign up Now!</a>
+    </div>
+  </div>
+  
